@@ -1,0 +1,33 @@
+package com.mastercard.streamapi;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+public class BiagramFrequency {
+    public static void main(String[] args) {
+
+        String paragraph = "Java is great and Java is fun. Java is powerful";
+
+        String[] words = paragraph.toLowerCase().replaceAll("[^a-z\\s]", "")
+                .split(" ");
+
+        List<String> list = IntStream.range(0, words.length - 1).mapToObj(i -> words[i] + " " + words[i + 1]).toList();
+
+        System.out.println(list);
+
+        Map<String, Long> finalResult = list
+                .stream()
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+
+        System.out.println("Final result " + finalResult);
+        System.out.println("After sort " + finalResult
+                .entrySet().
+                stream().
+                sorted(Map.Entry.<String, Long>comparingByValue().reversed())
+                .toList());
+
+    }
+}
